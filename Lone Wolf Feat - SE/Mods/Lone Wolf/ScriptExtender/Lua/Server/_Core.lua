@@ -108,9 +108,8 @@ end
 
 local function UpdateLoneWolf(force)
     settings = Config.Read()
-    local vars = Ext.Vars.GetModVariables(ModuleUUID)
-    vars.LoneWolfData = vars.LoneWolfData or {}
-    vars.LoneWolfData.AbilityOverrides = vars.LoneWolfData.AbilityOverrides or {}
+    local data = Ext.Vars.GetModVariables(ModuleUUID).LoneWolfData
+    local abilityOverrides = data and data.AbilityOverrides
 
     if force then
         ---@type StatusData
@@ -205,7 +204,7 @@ local function UpdateLoneWolf(force)
             and (settings.partyLimit <= 0 or partySize <= settings.partyLimit)
             and (not settings.requirePassive or Osi.HasPassive(guid, LONE_WOLF_PASSIVE) == 1)
         if eligible then
-            ApplyLoneWolf(guid, force, vars.LoneWolfData.AbilityOverrides[guid])
+            ApplyLoneWolf(guid, force, abilityOverrides and abilityOverrides[guid])
         else
             RemoveLoneWolf(guid)
         end

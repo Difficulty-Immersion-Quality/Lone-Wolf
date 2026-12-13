@@ -59,10 +59,8 @@ local function GetOptionIndex(options, value)
 end
 
 local function GetAbilityOverrides()
-    local vars = Ext.Vars.GetModVariables(ModuleUUID)
-    vars.LoneWolfData = vars.LoneWolfData or {}
-    vars.LoneWolfData.AbilityOverrides = vars.LoneWolfData.AbilityOverrides or {}
-    return vars.LoneWolfData.AbilityOverrides
+    local data = Ext.Vars.GetModVariables(ModuleUUID).LoneWolfData
+    return (data and data.AbilityOverrides) or {}
 end
 
 local function GetPartyMembers()
@@ -93,7 +91,7 @@ local function SavePlayerOverride(abilityOverrides, key, firstCombo, secondCombo
         abilityOverrides[key] = { first = first, second = second }
     end
     local vars = Ext.Vars.GetModVariables(ModuleUUID)
-    local data = vars.LoneWolfData
+    local data = vars.LoneWolfData or {}
     data.AbilityOverrides = abilityOverrides
     vars.LoneWolfData = data
     SyncToServer()
@@ -352,4 +350,8 @@ MCM.InsertModMenuTab(Translator:translate("TabName"), function(tabHeader)
         SyncToServer()
         RefreshUI()
     end
+end)
+
+Ext.ModEvents.BG3MCM["MCM_Window_Opened"]:Subscribe(function()
+    RebuildOverridesSection()
 end)
